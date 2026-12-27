@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPulse — Profile</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="../java/javas.js" type="text/javascript"></script>
+  </head>
+  <body id="pageBody" onload="initProfilePage()">
+    <!-- ===== HEADER ===== -->
+    <div class="site-header">
+      <div class="container">
+        <div class="logo-box">
+          <img src="../images/logo.jpg" class="logo-svg" alt="StudyPulse Logo" />
+          <h1 class="brand-title">StudyPulse</h1>
+        </div>
+        <div class="header-right">
+          <input type="button" value="Dark mode" id="headerThemeBtn" class="header-theme-btn" onclick="toggleTheme()" />
+        </div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="nvbar">
+      <div class="nvbar-inner">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="grades.html" class="nav-link">Grades</a>
+        <a href="tasks.html" class="nav-link">Tasks</a>
+        <a href="timer.html" class="nav-link">Timer</a>
+        <a href="flip.html" class="nav-link">Flip Quiz</a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+      <!-- ================= PAGE 6: PROFILE ================= -->
+      <div id="page-profile" class="page-section">
+        <div class="two-col-wrap">
+          <div class="col-wide">
+            <div class="card">
+              <h3>Student Profile</h3>
+              <p class="section-lead">Fill in your basic university details and press <strong>Submit</strong>. Validated using classic form checks.</p>
+
+              <form name="profileForm" onsubmit="return checkProfileForm()">
+                <div class="form-group">
+                  <label class="form-label" for="profName">Full Name *</label>
+                  <input type="text" id="profName" name="profName" class="form-input" placeholder="e.g., Rami Khoury" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profMajor">Major *</label>
+                  <input type="text" id="profMajor" name="profMajor" class="form-input" placeholder="e.g., Computer Science" />
+                </div>
+                <div class="two-col-wrap">
+                  <div class="col-left">
+                    <div class="form-group">
+                      <label class="form-label" for="profId">University ID (digits) *</label>
+                      <input type="text" id="profId" name="profId" class="form-input" placeholder="e.g., 12345" />
+                    </div>
+                  </div>
+                  <div class="col-right">
+                    <div class="form-group">
+                      <label class="form-label" for="profYear">Academic Year *</label>
+                      <select id="profYear" name="profYear" class="form-select">
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year" selected>2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="Master">Master</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profEmail">Email Address *</label>
+                  <input type="text" id="profEmail" name="profEmail" class="form-input" placeholder="student@ul.edu.lb" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profPhone">Phone Number (optional, digits only)</label>
+                  <input type="text" id="profPhone" name="profPhone" class="form-input" placeholder="e.g., 70123456" />
+                </div>
+
+                <input type="submit" value="Submit" class="btn btn-primary" />
+                <input type="reset" value="Reset" class="btn btn-gray" onclick="hideMsg('profileMsg')" />
+                <div id="profileMsg" class="msg-box"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-narrow">
+            <div class="card">
+              <h3>Saved Profile Card</h3>
+              <div class="overview-row">
+                <strong>Name:</strong> <span id="savedProfName">Not saved yet</span>
+              </div>
+              <div class="overview-row">
+                <strong>Major:</strong> <span id="savedProfMajor">—</span>
+              </div>
+              <div class="overview-row">
+                <strong>University ID:</strong> <span id="savedProfId">—</span>
+              </div>
+              <div class="overview-row">
+                <strong>Year:</strong> <span id="savedProfYear">—</span>
+              </div>
+              <div class="overview-row">
+                <strong>Email:</strong> <span id="savedProfEmail">—</span>
+              </div>
+              <div class="overview-row">
+                <strong>Phone:</strong> <span id="savedProfPhone">—</span>
+              </div>
+              <p class="stat-note" style="margin-top: 14px;">Submitting your name also personalizes the greeting on your Home banner.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="site-footer">
+      <div class="container">
+        <img src="../images/logo.jpg" class="footer-logo-svg" alt="StudyPulse Logo" />
+        <span class="footer-brand">StudyPulse</span>
+        <p class="footer-copy">Lebanese University &bull; I2201 Student Study Helper</p>
+      </div>
+    </div>
+  </body>
+</html>

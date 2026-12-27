@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPulse — Study Timer</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="../java/javas.js" type="text/javascript"></script>
+  </head>
+  <body id="pageBody" onload="initTimerPage()">
+    <!-- ===== HEADER ===== -->
+    <div class="site-header">
+      <div class="container">
+        <div class="logo-box">
+          <img src="../images/logo.jpg" class="logo-svg" alt="StudyPulse Logo" />
+          <h1 class="brand-title">StudyPulse</h1>
+        </div>
+        <div class="header-right">
+          <input type="button" value="Dark mode" id="headerThemeBtn" class="header-theme-btn" onclick="toggleTheme()" />
+        </div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="nvbar">
+      <div class="nvbar-inner">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="grades.html" class="nav-link">Grades</a>
+        <a href="tasks.html" class="nav-link">Tasks</a>
+        <a href="timer.html" class="nav-link active">Timer</a>
+        <a href="flip.html" class="nav-link">Flip Quiz</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+      <!-- ================= PAGE 4: TIMER ================= -->
+      <div id="page-timer" class="page-section">
+        <div class="card">
+          <h3>Study Timer</h3>
+          <p class="section-lead">Pick your focus method: classic <strong>Pomodoro</strong>, an <strong>Endless Stopwatch</strong>, or the popular <strong>52 / 17 Rule</strong>.</p>
+
+          <div class="timer-tabs">
+            <button type="button" class="timer-mode-btn active-mode" id="tmode-pomodoro" onclick="selectTimerMode('pomodoro')">Pomodoro (25 / 5)</button>
+            <button type="button" class="timer-mode-btn" id="tmode-stopwatch" onclick="selectTimerMode('stopwatch')">Endless Stopwatch</button>
+            <button type="button" class="timer-mode-btn" id="tmode-5217" onclick="selectTimerMode('5217')">52 / 17 Rule</button>
+          </div>
+
+          <div class="timer-display-card">
+            <div class="timer-label" id="timerModeLabel">Pomodoro — Focus Time</div>
+            <div class="timer-clock" id="timerClock">25:00</div>
+
+            <div id="timerSubToggle" style="margin-bottom: 14px;">
+              <input type="button" value="Focus Mode" id="timerFocusBtn" class="btn btn-indigo btn-sm" onclick="setTimerPhase('focus')" />
+              <input type="button" value="Break Mode" id="timerBreakBtn" class="btn btn-gray btn-sm" onclick="setTimerPhase('break')" />
+            </div>
+
+            <div>
+              <input type="button" value="Start" id="timerStartBtn" class="btn btn-green" onclick="startTimer()" />
+              <input type="button" value="Pause" id="timerPauseBtn" class="btn btn-gray" onclick="pauseTimer()" />
+              <input type="button" value="Reset" id="timerResetBtn" class="btn btn-red" onclick="resetTimer()" />
+              <input type="button" value="+ Log Session" class="btn btn-primary" onclick="logFocusSession()" />
+            </div>
+            <div id="timerMsg" class="msg-box" style="max-width: 440px; margin: 14px auto 0 auto;"></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-box">
+              <p class="stat-label">Completed Sessions</p>
+              <p class="mini-stat-num amber" id="timerSessionsCount">0</p>
+            </div>
+            <div class="mini-stat-box">
+              <p class="stat-label">Active Timer</p>
+              <p class="mini-stat-num blue" id="timerActiveName" style="font-size: 18px;">Pomodoro</p>
+            </div>
+            <div class="mini-stat-box last-mini">
+              <p class="stat-label">Status</p>
+              <p class="mini-stat-num green" id="timerStatusText" style="font-size: 18px;">Ready</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="site-footer">
+      <div class="container">
+        <img src="../images/logo.jpg" class="footer-logo-svg" alt="StudyPulse Logo" />
+        <span class="footer-brand">StudyPulse</span>
+        <p class="footer-copy">Lebanese University &bull; I2201 Student Study Helper</p>
+      </div>
+    </div>
+  </body>
+</html>

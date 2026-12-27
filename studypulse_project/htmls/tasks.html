@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPulse — Tasks & Checklist</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="../java/javas.js" type="text/javascript"></script>
+  </head>
+  <body id="pageBody" onload="initTasksPage()">
+    <!-- ===== HEADER ===== -->
+    <div class="site-header">
+      <div class="container">
+        <div class="logo-box">
+          <img src="../images/logo.jpg.webp" class="logo-svg" alt="StudyPulse Logo" />
+          <h1 class="brand-title">StudyPulse</h1>
+        </div>
+        <div class="header-right">
+          <input type="button" value="Dark mode" id="headerThemeBtn" class="header-theme-btn" onclick="toggleTheme()" />
+        </div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="nvbar">
+      <div class="nvbar-inner">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="grades.html" class="nav-link">Grades</a>
+        <a href="tasks.html" class="nav-link active">Tasks</a>
+        <a href="timer.html" class="nav-link">Timer</a>
+        <a href="flip.html" class="nav-link">Flip Quiz</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+      <!-- ================= PAGE 3: TASKS & CHECKLIST ================= -->
+      <div id="page-tasks" class="page-section">
+        <div class="card">
+          <h3>Tasks &amp; Study Checklist</h3>
+          <p class="section-lead">Add your subject tasks along with their study links and PDFs. Check them off to fill the green progress bar.</p>
+
+          <div class="progress-header">
+            <span id="tasksProgressLabel">0 of 0 tasks completed</span>
+            <span class="progress-right-text" id="tasksProgressPercent">0%</span>
+            <div class="clearfix"></div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tasksProgressBar">0%</div>
+          </div>
+          <div id="tasksCompleteBanner" class="msg-box"></div>
+        </div>
+
+        <div class="two-col-wrap">
+          <div class="col-narrow">
+            <div class="card">
+              <h3>Add a New Task</h3>
+              <form name="taskForm" onsubmit="return addTask()">
+                <div class="form-group">
+                  <label class="form-label" for="taskName">Task / Subject Name</label>
+                  <input type="text" id="taskName" name="taskName" class="form-input" placeholder="e.g., Revise Chapter 3 Events" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="taskLinks">Links (optional, comma-separated URLs)</label>
+                  <input type="text" id="taskLinks" name="taskLinks" class="form-input" placeholder="https://example.com, https://..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="taskPdfs">PDFs / Files (optional, comma-separated)</label>
+                  <input type="text" id="taskPdfs" name="taskPdfs" class="form-input" placeholder="JS_Notes.pdf, Lab2.pdf" />
+                </div>
+                <input type="submit" value="Add Task" class="btn btn-primary" />
+                <div id="taskMsg" class="msg-box"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-wide">
+            <div class="card">
+              <h3>Checklist</h3>
+              <div style="margin-bottom: 14px;">
+                <input type="button" value="All" id="filter-all" class="btn btn-primary btn-sm" onclick="setTaskFilter('all')" />
+                <input type="button" value="Remaining" id="filter-remaining" class="btn btn-gray btn-sm" onclick="setTaskFilter('remaining')" />
+                <input type="button" value="Completed" id="filter-completed" class="btn btn-gray btn-sm" onclick="setTaskFilter('completed')" />
+              </div>
+              <div id="tasksListContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="site-footer">
+      <div class="container">
+        <img src="../images/logo.jpg.webp" class="footer-logo-svg" alt="StudyPulse Logo" />
+        <span class="footer-brand">StudyPulse</span>
+        <p class="footer-copy">Lebanese University &bull; I2201 Student Study Helper</p>
+      </div>
+    </div>
+  </body>
+</html>

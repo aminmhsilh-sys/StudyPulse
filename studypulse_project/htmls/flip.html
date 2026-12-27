@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPulse — Flip Quiz</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="../java/javas.js" type="text/javascript"></script>
+  </head>
+  <body id="pageBody" onload="initFlipPage()">
+    <!-- ===== HEADER ===== -->
+    <div class="site-header">
+      <div class="container">
+        <div class="logo-box">
+          <img src="../images/logo.jpg" class="logo-svg" alt="StudyPulse Logo" />
+          <h1 class="brand-title">StudyPulse</h1>
+        </div>
+        <div class="header-right">
+          <input type="button" value="Dark mode" id="headerThemeBtn" class="header-theme-btn" onclick="toggleTheme()" />
+        </div>
+        <div class="clearfix"></div>
+      </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="nvbar">
+      <div class="nvbar-inner">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="grades.html" class="nav-link">Grades</a>
+        <a href="tasks.html" class="nav-link">Tasks</a>
+        <a href="timer.html" class="nav-link">Timer</a>
+        <a href="flip.html" class="nav-link active">Flip Quiz</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+      <!-- ================= PAGE 5: FLIP QUIZ ================= -->
+      <div id="page-flip" class="page-section">
+        <div class="two-col-wrap">
+          <div class="col-narrow">
+            <div class="card">
+              <h3>Add Flip Question</h3>
+              <p class="section-lead">Write your own question and answer to test yourself.</p>
+              <form name="flipForm" onsubmit="return addFlipCard()">
+                <div class="form-group">
+                  <label class="form-label" for="flipTopic">Topic / Course (optional)</label>
+                  <input type="text" id="flipTopic" name="flipTopic" class="form-input" placeholder="e.g., I2201 JS" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="flipQuestion">Question</label>
+                  <textarea id="flipQuestion" name="flipQuestion" class="form-textarea" placeholder="Type your question..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="flipAnswer">Answer</label>
+                  <textarea id="flipAnswer" name="flipAnswer" class="form-textarea" placeholder="Type the correct answer..."></textarea>
+                </div>
+                <input type="submit" value="Add Question" class="btn btn-primary" />
+                <div id="flipMsg" class="msg-box"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-wide">
+            <div class="card">
+              <h3>Flip Paper Self-Test</h3>
+              <div class="quiz-score-row">
+                <div class="quiz-score-pill">
+                  <span class="stat-label">Card</span><br />
+                  <span id="quizCardPos" class="blue" style="font-size: 18px;">0 / 0</span>
+                </div>
+                <div class="quiz-score-pill">
+                  <span class="stat-label">Correct</span><br />
+                  <span id="quizCorrectCount" class="green" style="font-size: 18px;">0</span>
+                </div>
+                <div class="quiz-score-pill">
+                  <span class="stat-label">Wrong</span><br />
+                  <span id="quizWrongCount" class="red" style="font-size: 18px;">0</span>
+                </div>
+                <div class="quiz-score-pill last-pill">
+                  <span class="stat-label">Accuracy</span><br />
+                  <span id="quizAccuracy" class="indigo" style="font-size: 18px;">0%</span>
+                </div>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill blue-fill" id="quizProgressBar">0%</div>
+              </div>
+
+              <div class="flip-paper" id="flipPaperCard" onclick="toggleFlipPaper()">
+                <div class="flip-side-tag" id="flipSideTag">Question</div>
+                <div class="flip-topic" id="flipCardTopic"></div>
+                <div class="flip-content" id="flipCardContent">Add a question to start testing yourself.</div>
+                <div class="flip-hint" id="flipCardHint">Click this paper or press "Flip Paper" to see the answer</div>
+              </div>
+
+              <div style="text-align: center;">
+                <input type="button" value="Flip Paper" id="flipToggleBtn" class="btn btn-indigo" onclick="toggleFlipPaper()" />
+                <input type="button" value="I Got It Right" id="markRightBtn" class="btn btn-green" onclick="markFlipResult(true)" style="display: none;" />
+                <input type="button" value="I Got It Wrong" id="markWrongBtn" class="btn btn-red" onclick="markFlipResult(false)" style="display: none;" />
+              </div>
+
+              <div style="text-align: center; margin-top: 10px;">
+                <input type="button" value="Previous" class="btn btn-gray btn-sm" onclick="prevFlipCard()" />
+                <input type="button" value="Next Question" class="btn btn-gray btn-sm" onclick="nextFlipCard()" />
+                <input type="button" value="Restart Quiz" class="btn btn-primary btn-sm" onclick="restartFlipQuiz()" />
+              </div>
+
+              <div id="quizResultSummary" class="quiz-result-box" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Your Question Bank</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Topic</th>
+                  <th>Question</th>
+                  <th>Answer</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="flipTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="site-footer">
+      <div class="container">
+        <img src="../images/logo.jpg" class="footer-logo-svg" alt="StudyPulse Logo" />
+        <span class="footer-brand">StudyPulse</span>
+        <p class="footer-copy">Lebanese University &bull; I2201 Student Study Helper</p>
+      </div>
+    </div>
+  </body>
+</html>
